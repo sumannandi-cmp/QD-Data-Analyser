@@ -1,4 +1,3 @@
-
 from tkinter import *
 import tkinter as tk
 from tkinter import ttk, filedialog
@@ -32,11 +31,12 @@ class App(tk.Tk):
         edit.add_command(label='T Tolerance', command=lambda: self.edit_params("T"))
         edit.add_command(label='B Tolerance', command=lambda: self.edit_params("B"))
         edit.add_command(label='Interpolation Points', command=lambda: self.edit_params("I"))
+        edit.add_command(label='Fontsize', compound=tk.LEFT, command=self.edit_fs)
         self.config(menu=main_menu)
 
         # Frame 1: Raw Data
         self.frame1 = tk.LabelFrame(self, text='Data')
-        self.frame1.place(height=500, width=400)
+        self.frame1.place(height=500, width=500)
         columns = ('first_name', 'last_name', 'email')
         self.tv1 = ttk.Treeview(self.frame1, columns=columns, show='headings')
         self.tv1.heading('first_name', text='Temperature')
@@ -54,7 +54,7 @@ class App(tk.Tk):
 
         # Frame 2: Fields
         self.frame2 = tk.LabelFrame(self, text='Fields')
-        self.frame2.place(height=250, width=250, x=450)
+        self.frame2.place(height=250, width=400, x=650)
         self.tv2 = ttk.Treeview(self.frame2, columns=columns, show='headings')
         self.tv2.heading('first_name', text='Fields')
         self.tv2.heading('last_name', text='T_Start')
@@ -69,7 +69,7 @@ class App(tk.Tk):
 
         # Frame 3: Temperatures
         self.frame3 = tk.LabelFrame(self, text='Temperatures')
-        self.frame3.place(height=300, width=250, x=450, y=300)
+        self.frame3.place(height=300, width=400, x=650, y=300)
         self.tv3 = ttk.Treeview(self.frame3, columns=columns, show='headings')
         self.tv3.heading('first_name', text='Temperatures')
         self.tv3.heading('last_name', text='B_Start')
@@ -90,6 +90,20 @@ class App(tk.Tk):
         self.T_tol = 0.05
         self.inter = 501
         self.output1, self.output2, self.index1, self.index2 = [], [], [], []
+    
+    def edit_fs(self):
+        self.window2 = Toplevel(self)
+        self.window2.geometry('300x100')
+        self.window2.attributes('-topmost', 'true')
+        self.fontsize = tk.StringVar(value=10)
+        tk.Entry(self.window2, textvariable=self.fontsize).grid(row=0, column=0,padx=30)
+        tk.Button(self.window2, text='ok', command=self.change_fs).grid(row=1, column=0, pady=20)
+    def change_fs(self):
+        self.window2.destroy()
+        plt.rcParams['xtick.labelsize'] = float(self.fontsize.get())
+        plt.rcParams['ytick.labelsize'] = float(self.fontsize.get())
+        plt.rcParams['axes.labelsize'] = float(self.fontsize.get())
+        plt.rcParams['legend.fontsize'] = float(self.fontsize.get())
 
     def focus(self, event, tv, ind):
         T = tv.index(tv.selection())
@@ -156,8 +170,10 @@ if __name__ == "__main__":
     plt.rcParams["font.family"] = "serif"
     plt.rcParams["mathtext.fontset"] = "stix"
     plt.rcParams["font.serif"] = ["Times New Roman"] + plt.rcParams["font.serif"]
-    plt.rcParams['xtick.labelsize'] = 18
-    plt.rcParams['ytick.labelsize'] = 18
+    plt.rcParams['xtick.labelsize'] = 10
+    plt.rcParams['ytick.labelsize'] = 10
+    plt.rcParams['axes.labelsize'] = 10
+    plt.rcParams['legend.fontsize'] = 10
 
     app = App()
     app.mainloop()
