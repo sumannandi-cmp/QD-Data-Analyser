@@ -1,4 +1,3 @@
-
 import numpy as np
 import pandas as pd
 from scipy.interpolate import interp1d
@@ -28,7 +27,7 @@ class Plotter:
             axes.plot(data[idx][:, 0], data[idx][:, 1], label=tv.item(i)['values'][0], lw=2)
             dfs.append(pd.DataFrame({tv.item(i)['values'][0]: data[idx][:, 0],"": data[idx][:, 1]}))
 
-        axes.legend(fontsize=13)
+        axes.legend()
         figure.tight_layout()
         canvas.get_tk_widget().pack(side='top', fill='both', expand=True)
 
@@ -90,7 +89,7 @@ class Plotter:
                 axes.plot(data1[:, 0], data2, label=tv.item(tv.get_children()[i])['values'][0], lw=2)
                 dfs.append(pd.DataFrame({tv.item(tv.get_children()[i])['values'][0]: data1[:, 0],"": data2}))
 
-        axes.legend(fontsize=13)
+        axes.legend()
         figure.tight_layout()
         canvas.get_tk_widget().pack(side='top', fill='both', expand=True)
 
